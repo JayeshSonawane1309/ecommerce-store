@@ -1,0 +1,60 @@
+<h3>Your Cart</h3>
+
+<table class="table">
+
+<tr>
+  <th>Product</th>
+  <th>Price</th>
+  <th>Qty</th>
+  <th>Total</th>
+  <th>Action</th>
+</tr>
+
+<% cart.forEach(item => { %>
+
+<tr>
+  <td><%= item.name %></td>
+
+  <td>₹ <%= item.price %></td>
+
+  <td>
+
+    <a
+      href="/dec/<%= item.id %>"
+      class="btn btn-sm btn-danger"
+    >-</a>
+
+    <%= item.quantity %>
+
+    <a
+      href="/inc/<%= item.id %>"
+      class="btn btn-sm btn-success"
+    >+</a>
+
+  </td>
+
+  <td>
+    ₹ <%= item.price * item.quantity %>
+  </td>
+
+  <td>
+    <a
+      href="/remove/<%= item.id %>"
+      class="btn btn-dark btn-sm"
+    >
+      Remove
+    </a>
+  </td>
+</tr>
+
+<% }) %>
+
+</table>
+
+<h4>Total: ₹ <%= total %></h4>
+
+<form action="/place-order" method="POST">
+  <button class="btn btn-primary">
+    Place Order
+  </button>
+</form>

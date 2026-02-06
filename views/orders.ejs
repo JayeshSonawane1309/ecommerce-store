@@ -1,0 +1,27 @@
+<h2>My Orders</h2>
+
+<% orders.forEach(o => { %>
+
+<div class="card mb-3 p-3">
+
+  <h5>Order ID: <%= o._id %></h5>
+
+  <p>Status: <%= o.status %></p>
+
+  <ul>
+
+    <% o.items.forEach(i => { %>
+
+      <li>
+        <%= i.name %> × <%= i.quantity %>
+      </li>
+
+    <% }) %>
+
+  </ul>
+
+  <strong>Total: ₹ <%= o.total %></strong>
+
+</div>
+
+<% }) %>

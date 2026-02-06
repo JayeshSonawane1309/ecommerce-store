@@ -1,0 +1,17 @@
+
+<h2><%= product.name %></h2>
+
+<img src="<%= product.image %>" width="300" />
+
+<p><%= product.description %></p>
+<h4>₹ <%= product.price %></h4>
+
+<form action="/add-to-cart" method="POST">
+  <input type="hidden" name="id" value="<%= product._id %>" />
+
+  <input type="hidden" name="name" value="<%= product.name %>" />
+
+  <input type="hidden" name="price" value="<%= product.price %>" />
+
+  <button class="btn btn-success">Add to Cart</button>
+</form>

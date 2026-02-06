@@ -1,0 +1,41 @@
+<h2 class="mb-4">
+  Product Dashboard
+</h2>
+
+<div class="row">
+
+<% products.forEach(p => { %>
+
+  <div class="col-md-4 mb-4">
+
+    <div class="card shadow-lg h-100">
+
+      <img
+        src="<%= p.image %>"
+        class="card-img-top"
+      />
+
+      <div class="card-body">
+
+        <h5><%= p.name %></h5>
+
+        <p class="text-success">
+          ₹ <%= p.price %>
+        </p>
+
+        <a
+          href="/product/<%= p._id %>"
+          class="btn btn-dark w-100"
+        >
+          View Product
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<% }) %>
+
+</div>
